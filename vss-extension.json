@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 1,
+  "id": "jira-deployment-status",
+  "name": "Jira Deployment Status",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "description": "Publish deployment information to Jira Cloud using the Deployments API",
+  "categories": ["Azure Pipelines"],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "icons": {
+    "default": "images/icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "overview.md"
+    }
+  },
+  "files": [
+    {
+      "path": "dist/jira-deployment"
+    },
+    {
+      "path": "node_modules/azure-pipelines-task-lib"
+    },
+    {
+      "path": "node_modules/node-fetch"
+    },
+    {
+      "path": "node_modules/tr46"
+    },
+    {
+      "path": "node_modules/webidl-conversions"
+    },
+    {
+      "path": "node_modules/whatwg-url"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "jira-deployment-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": [
+        "ms.vss-distributed-task.tasks"
+      ],
+      "properties": {
+        "name": "dist/jira-deployment"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "JiraDeploymentStatus",
+  "friendlyName": "Jira Deployment Status",
+  "description": "Publish deployment information to Jira Cloud using the Deployments API",
+  "helpMarkDown": "[Learn more about this task](https://github.com/your-org/azure-devops-jira-deployment)",
+  "category": "Deploy",
+  "visibility": ["Build", "Release"],
+  "author": "your-org",
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "instanceNameFormat": "Publish deployment to Jira - $(environmentName)",
+  "inputs": [
+    {
+      "name": "jiraCloudUrl",
+      "type": "string",
+      "label": "Jira Cloud URL",
+      "required": true,
+      "helpMarkDown": "The base URL of your Jira Cloud instance (e.g., https://myorg.atlassian.net)"
+    },
+    {
+      "name": "jiraUserEmail",
+      "type": "string",
+      "label": "Jira User Email",
+      "required": true,
+      "helpMarkDown": "The email address of the Jira user for API authentication"
+    },
+    {
+      "name": "jiraApiToken",
+      "type": "string",
+      "label": "Jira API Token",
+      "required": true,
+      "helpMarkDown": "The API token for Jira Cloud authentication. Use a pipeline variable with secret enabled.",
+      "properties": {
+        "isConfidential": true
+      }
+    },
+    {
+      "name": "environmentName",
+      "type": "string",
+      "label": "Environment Name",
+      "required": true,
+      "helpMarkDown": "The name of the deployment environment (e.g., production, staging, dev)"
+    },
+    {
+      "name": "environmentType",
+      "type": "pickList",
+      "label": "Environment Type",
+      "required": true,
+      "defaultValue": "production",
+      "options": {
+        "production": "Production",
+        "staging": "Staging",
+        "testing": "Testing",
+        "development": "Development",
+        "unmapped": "Unmapped"
+      },
+      "helpMarkDown": "The type of the deployment environment"
+    },
+    {
+      "name": "deploymentState",
+      "type": "pickList",
+      "label": "Deployment State",
+      "required": false,
+      "defaultValue": "successful",
+      "options": {
+        "successful": "Successful",
+        "failed": "Failed",
+        "in_progress": "In Progress",
+        "pending": "Pending",
+        "cancelled": "Cancelled",
+        "rolled_back": "Rolled Back",
+        "unknown": "Unknown"
+      },
+      "helpMarkDown": "The state of the deployment. Defaults to 'successful'."
+    },
+    {
+      "name": "issueKeys",
+      "type": "string",
+      "label": "Jira Issue Keys",
+      "required": false,
+      "helpMarkDown": "Comma-separated list of Jira issue keys (e.g., PROJ-123,PROJ-456). If empty, keys are extracted from commit messages."
+    },
+    {
+      "name": "issueKeyPattern",
+      "type": "string",
+      "label": "Issue Key Regex Pattern",
+      "required": false,
+      "defaultValue": "[A-Z][A-Z0-9]+-\\d+",
+      "helpMarkDown": "Regular expression pattern to extract Jira issue keys from commit messages"
+    }
+  ],
+  "execution": {
+    "Node16": {
+      "target": "index.js"
+    }
+  }
+}
