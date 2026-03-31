@@ -1,17 +1,24 @@
 {
   "name": "azure-devops-jira-deployment",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Azure DevOps extension to publish deployment information to Jira Cloud via the Deployments API",
+  "main": "dist/jira-deployment/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/test.js",
-    "build": "tsc"
+    "build": "tsc && npm run copy-task-json",
+    "copy-task-json": "cp src/jira-deployment/task.json dist/jira-deployment/task.json",
+    "package": "npx tfx-cli extension create --manifest-globs vss-extension.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": ["azure-devops", "jira", "deployment", "extension"],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/node-fetch": "^2.6.13",
     "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "azure-pipelines-task-lib": "^5.2.8",
+    "node-fetch": "^2.7.0"
   }
 }
