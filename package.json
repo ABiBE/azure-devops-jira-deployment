@@ -1,14 +1,20 @@
 {
   "name": "azure-devops-jira-deployment",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Harmonia — interface de gestion pour une entreprise d'instruments de musique à vent",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/test.js",
-    "build": "tsc"
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
   },
-  "keywords": [],
+  "keywords": [
+    "gestion",
+    "instruments",
+    "musique",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Harmonia — gestion d'instruments à vent</title>
+    <meta name="description" content="Interface de gestion pour un magasin et atelier d'instruments de musique à vent : inventaire, ventes, atelier, locations et clients.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎺</text></svg>">
+  </head>
+  <body>
+    <div class="application">
+      <aside class="lateral">
+        <div class="marque">
+          <span class="marque__logo" aria-hidden="true">🎺</span>
+          <div>
+            <p class="marque__nom">Harmonia</p>
+            <p class="marque__baseline">Instruments à vent</p>
+          </div>
+        </div>
+        <nav id="navigation" class="nav" aria-label="Navigation principale"></nav>
+        <div class="lateral__pied">
+          <button id="exporter" class="bouton bouton--secondaire">Exporter les données</button>
+          <button id="importer" class="bouton bouton--secondaire">Importer une sauvegarde</button>
+          <button id="reinitialiser" class="bouton bouton--discret">Réinitialiser la démo</button>
+          <input type="file" id="fichier-import" accept="application/json" hidden>
+          <p class="lateral__note">Les données restent dans ce navigateur.</p>
+        </div>
+      </aside>
+
+      <div class="principal">
+        <header class="entete">
+          <button id="menu" class="bouton bouton--discret entete__menu" aria-label="Afficher le menu">☰</button>
+          <div id="resume-entete" class="resume"></div>
+        </header>
+        <main id="vue" class="vue"></main>
+      </div>
+    </div>
+
+    <div id="notifications" class="notifications" aria-live="polite"></div>
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>
